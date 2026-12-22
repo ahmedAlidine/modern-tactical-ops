@@ -52,19 +52,19 @@ function makePlaceholderTex(r: number, g: number, b: number): THREE.DataTexture 
 
 const slots: Record<SquadSurfaceKind, SharedTextureSlot> = {
   ground: {
-    texture: makePlaceholderTex(194, 174, 142), // #C2AE8E
+    texture: makePlaceholderTex(200, 176, 136), // #C8B088 open desert sand
     ready: false,
     loading: false,
     listeners: new Set(),
   },
   asphalt: {
-    texture: makePlaceholderTex(158, 139, 110), // #9E8B6E packed dirt/track tone
+    texture: makePlaceholderTex(84, 80, 75), // #54504B dusty desert asphalt
     ready: false,
     loading: false,
     listeners: new Set(),
   },
   wall: {
-    texture: makePlaceholderTex(184, 166, 139), // #B8A68B
+    texture: makePlaceholderTex(212, 195, 163), // #D4C3A3 weathered sandstone/plaster
     ready: false,
     loading: false,
     listeners: new Set(),
@@ -389,8 +389,8 @@ if (uSquadGroundReady > 0.5) {
         '#include <roughnessmap_fragment>',
         /* glsl */ `#include <roughnessmap_fragment>
 if (uSquadGroundReady > 0.5) {
-  float dirtRough = mix(0.92, 0.99, clamp(squadTerrainBumpH, 0.0, 1.0));
-  float asphaltRough = mix(0.84, 0.96, clamp(squadTerrainBumpH * 1.15, 0.0, 1.0));
+  float dirtRough = mix(0.95, 0.99, clamp(squadTerrainBumpH, 0.0, 1.0));
+  float asphaltRough = mix(0.92, 0.98, clamp(squadTerrainBumpH * 1.15, 0.0, 1.0));
   roughnessFactor = mix(dirtRough, asphaltRough, squadTerrainRoadMask);
 }`
       )
@@ -507,8 +507,8 @@ if (uSquadReady > 0.5) {
     // Subtle desert dust buildup at ground level
     float dustNoise = squadValueNoise(vSquadWorldPos.xz * 0.22 + vec2(5.1, 11.3));
     float dustH = uSquadDustH * (0.65 + 0.7 * dustNoise);
-    float dustMask = (1.0 - smoothstep(0.0, dustH, vSquadWorldPos.y)) * 0.2;
-    vec3 desertDust = vec3(0.54, 0.44, 0.31);
+    float dustMask = (1.0 - smoothstep(0.0, dustH, vSquadWorldPos.y)) * 0.24;
+    vec3 desertDust = vec3(0.60, 0.49, 0.34); // matches warm #C8B088/#D8C7A8 desert dust in linear space
     squadCol = mix(squadCol, desertDust, dustMask);
   }
   diffuseColor.rgb = uSquadBlendBase > 0.5
@@ -519,8 +519,8 @@ if (uSquadReady > 0.5) {
 
     if (isStandard) {
       const bumpStrength = isWall ? '0.11' : kind === 'asphalt' ? '0.13' : '0.10';
-      const roughMin = kind === 'asphalt' ? '0.84' : isWall ? '0.87' : '0.92';
-      const roughMax = kind === 'asphalt' ? '0.96' : '0.99';
+      const roughMin = kind === 'asphalt' ? '0.92' : isWall ? '0.88' : '0.95';
+      const roughMax = kind === 'asphalt' ? '0.98' : isWall ? '0.97' : '0.99';
       frag = frag
         .replace(
           '#include <roughnessmap_fragment>',

@@ -8,7 +8,6 @@ import {
 import {
   AMMO_BUNKER_POS,
   ATC_TOWER_POS,
-  BARRACKS_TENT_CENTERS,
   CAMP_PERIMETER_MAX_X,
   CAMP_PERIMETER_MAX_Z,
   CAMP_PERIMETER_MIN_X,
@@ -31,12 +30,12 @@ function createHescoCanvasTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   const g = ctx.createLinearGradient(0, 0, 0, s);
-  g.addColorStop(0, '#B5A386');
-  g.addColorStop(0.5, '#A08F72');
-  g.addColorStop(1, '#8C7C62');
+  g.addColorStop(0, '#B59B72');
+  g.addColorStop(0.5, '#A68D66');
+  g.addColorStop(1, '#9E8D6B');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
-  ctx.strokeStyle = 'rgba(54, 52, 46, 0.62)';
+  ctx.strokeStyle = 'rgba(110, 106, 99, 0.78)'; // #6E6A63 Hesco wire frame
   ctx.lineWidth = 2.2;
   const step = s / 6;
   for (let i = 0; i <= 6; i++) {
@@ -83,26 +82,24 @@ export function buildIntegratedCampStructures(
 
   const hescoTex = createHescoCanvasTexture();
   if (hescoTex) extraTexs.push(hescoTex);
-  const hescoMat = trackMat(new THREE.MeshLambertMaterial({ color: hescoTex ? 0xffffff : 0xa08f72, map: hescoTex }));
-  const hescoTopMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xb29e7f }));
-  const wireMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x5c5b57 }));
-  const steelMastMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x7a8084 }));
-  const steelRoofMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x6f797e, roughness: 0.62, metalness: 0.34 }));
-  const steelWallMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x9aa19d, roughness: 0.72, metalness: 0.25 }));
-  const dishWhiteMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xdcd7cc }));
+  const hescoMat = trackMat(new THREE.MeshLambertMaterial({ color: hescoTex ? 0xffffff : 0xb59b72, map: hescoTex }));
+  const hescoTopMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xb59b72 }));
+  const wireMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x6e6a63 }));
+  const steelMastMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x6e6a63 }));
+  const steelRoofMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x4a4d4e, roughness: 0.62, metalness: 0.4 }));
+  const steelWallMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x9e9990, roughness: 0.88, metalness: 0.1 }));
+  const dishWhiteMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xd4c3a3 }));
   const beaconMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xff3b2f }));
-  const lampGlowMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xfff0c8 }));
-  const yellowBoxMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xd19a28 }));
-  const tentCanvasMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x5b634a, roughness: 0.92, metalness: 0.02 }));
-  const tentTrimMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x454c38, roughness: 0.9, metalness: 0.03 }));
-  const containerRedMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x8f4137, roughness: 0.76, metalness: 0.22 }));
-  const containerBlueMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x3b5873, roughness: 0.76, metalness: 0.22 }));
-  const fuelTankMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xc2c6c4, roughness: 0.54, metalness: 0.42 }));
+  const lampGlowMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xfff1d6 }));
+  const yellowBoxMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xba946c }));
+  const containerRedMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x8c583a, roughness: 0.82, metalness: 0.25 }));
+  const containerBlueMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x4a5b69, roughness: 0.82, metalness: 0.22 }));
+  const fuelTankMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xb8b0a2, roughness: 0.6, metalness: 0.4 }));
 
-  const hqWallMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd2c8b6, roughness: 0.88, metalness: 0.04 }));
-  applySquadSurfaceShader(hqWallMat, 'wall', { tint: 0xe6dcc9, freq: 0.24, baseDustHeight: 1.8, cacheTag: 'hq-wall-tri' });
-  const hqRoofMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x847d72, roughness: 0.9, metalness: 0.05 }));
-  applySquadSurfaceShader(hqRoofMat, 'wall', { tint: 0x989184, freq: 0.26, baseDustHeight: 0, cacheTag: 'hq-roof-tri' });
+  const hqWallMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd4c3a3, roughness: 0.88, metalness: 0.05 }));
+  applySquadSurfaceShader(hqWallMat, 'wall', { tint: 0xd4c3a3, freq: 0.24, baseDustHeight: 1.8, cacheTag: 'hq-wall-tri' });
+  const hqRoofMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xb8b0a2, roughness: 0.9, metalness: 0.05 }));
+  applySquadSurfaceShader(hqRoofMat, 'wall', { tint: 0xb8b0a2, freq: 0.26, baseDustHeight: 0, cacheTag: 'hq-roof-tri' });
 
   const addTWallRun = (
     ax: number,
@@ -372,35 +369,6 @@ export function buildIntegratedCampStructures(
     wg.add(rL, rR);
     group.add(wg);
     registerBoxOBB(boxColliders, bulletBoxes, cx, h * 0.5, cz, w + 0.4, h + 2.0, d + 0.4, 0, true);
-  }
-
-  // =========================================================================
-  // 5. SOUTH ROW: 3× MILITARY BARRACKS / OPERATIONS TENTS
-  // =========================================================================
-  for (const tent of BARRACKS_TENT_CENTERS) {
-    const tg = new THREE.Group();
-    tg.position.set(tent.x, 0, tent.z);
-    const hw = tent.w * 0.5;
-    const hd = tent.d * 0.5;
-    const shape = new THREE.Shape();
-    shape.moveTo(-hd, 0);
-    shape.lineTo(-hd, 3.0);
-    shape.lineTo(0, 6.4);
-    shape.lineTo(hd, 3.0);
-    shape.lineTo(hd, 0);
-    shape.closePath();
-    const tentGeo = trackGeo(new THREE.ExtrudeGeometry(shape, { depth: tent.w, bevelEnabled: false }));
-    tentGeo.rotateY(Math.PI * 0.5);
-    tentGeo.translate(-hw, 0, 0);
-    tg.add(new THREE.Mesh(tentGeo, tentCanvasMat));
-
-    // Ridge beam & tension straps
-    tg.add(new THREE.Mesh(trackGeo(new THREE.BoxGeometry(tent.w + 0.4, 0.26, 0.4)), tentTrimMat).translateY(6.4));
-    for (let sx = -hw + 5; sx <= hw - 5; sx += 8) {
-      tg.add(new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.32, 3.1, tent.d + 0.24)), tentTrimMat).translateX(sx).translateY(1.55));
-    }
-    group.add(tg);
-    registerBoxOBB(boxColliders, bulletBoxes, tent.x, 2.8, tent.z, tent.w, 5.6, tent.d, 0, true);
   }
 
   // South Support Ops / Maintenance Shack

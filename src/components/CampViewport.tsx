@@ -22,7 +22,6 @@ import {
 } from '../scene/terrain';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildCampFenceEnvironment, CollisionSegment } from '../scene/campFence';
-import { createTacticalEcosystem } from '../scene/tacticalEcosystem';
 import {
   BUILDING_COLLISION_RADIUS_M,
   PLAYER_STEP_OFFSET_M,
@@ -1381,6 +1380,7 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
       renderer.setPixelRatio(appliedInitDpr);
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.shadowMap.enabled = false;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.needsUpdate = false;
       renderer.domElement.style.display = 'block';
@@ -1431,8 +1431,24 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
     sunLight.position.copy(_daySunPos);
     sunLight.target.position.set(0, 0, 0);
     sunLight.castShadow = false;
+    sunLight.shadow.bias = -0.0005;
+    sunLight.shadow.normalBias = 0.04;
     scene.add(sunLight);
     scene.add(sunLight.target);
+
+    // Single pooled dynamic PointLight for ~50ms muzzle flashes (zero extra draw calls)
+    const muzzleFlashLight = new THREE.PointLight(0xffae42, 0, 18, 2);
+    muzzleFlashLight.castShadow = false;
+    scene.add(muzzleFlashLight);
+    let muzzleFlashTimer = 0;
+    let muzzleFlashPeakIntensity = 0;
+    const triggerMuzzleFlashLight = (worldPos: THREE.Vector3, isHeavyCannon = false) => {
+      muzzleFlashLight.position.copy(worldPos);
+      muzzleFlashLight.distance = isHeavyCannon ? 34 : 15;
+      muzzleFlashPeakIntensity = isHeavyCannon ? 14 : 6.5;
+      muzzleFlashLight.intensity = muzzleFlashPeakIntensity;
+      muzzleFlashTimer = isHeavyCannon ? 0.065 : 0.05;
+    };
 
     const skyFillLight = new THREE.DirectionalLight(
       CLEAR_DAY_ATMOSPHERE.skyFillColor,
@@ -1523,14 +1539,14 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
           float aboveHorizon = smoothstep(0.0, 0.08, h);
           float sunDot = max(0.0, dot(dir, uSunDir));
 
-          // Bright blazing high-noon solar halo, crisp corona & radiant overhead sun disc (cloudless clear sky)
-          float sunHalo = pow(sunDot, 8.0) * 0.28 + pow(sunDot, 40.0) * 0.42;
-          float sunCorona = pow(sunDot, 220.0) * 1.85;
+          // Dusty Middle Eastern desert solar halo & warm horizon glare (Squad Fallujah/Mutaha mood)
+          float sunHalo = pow(sunDot, 7.0) * 0.24 + pow(sunDot, 36.0) * 0.36;
+          float sunCorona = pow(sunDot, 210.0) * 1.55;
           float sunDisc = smoothstep(0.9988, 0.99945, sunDot);
 
-          skyCol += vec3(1.0, 0.96, 0.84) * sunHalo * aboveHorizon;
-          skyCol += vec3(1.25, 1.12, 0.88) * sunCorona * aboveHorizon;
-          skyCol += vec3(8.5, 7.6, 5.8) * sunDisc * aboveHorizon;
+          skyCol += vec3(1.0, 0.92, 0.76) * sunHalo * aboveHorizon;
+          skyCol += vec3(1.18, 1.03, 0.80) * sunCorona * aboveHorizon;
+          skyCol += vec3(7.4, 6.5, 4.9) * sunDisc * aboveHorizon;
 
           gl_FragColor = vec4(skyCol, 1.0);
           #include <tonemapping_fragment>
@@ -1687,15 +1703,6 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
     const campEnv = buildCampFenceEnvironment(textures);
     campEnv.update(0, -6, 28, 0, 0);
     scene.add(campEnv.root);
-
-    // 100-detail Squad-like tactical environment ecosystem (31 draw calls, instanced low-poly)
-    const tacticalEcosystem = createTacticalEcosystem({
-      heightAt: groundHeightAt,
-      isRoadOrRunway: isRoadSurface,
-      roadZAt: getCurvedDesertRoadZ,
-      bulletBoxes: campEnv.bulletBoxes,
-    });
-    scene.add(tacticalEcosystem.group);
     onLoadProgressRef.current?.(68);
     const dynamicVehicleBoxes: SolidBox3D[] = [
       ...campEnv.aircrafts.map((a) => a.colliderBox),
@@ -4535,6 +4542,13 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
         } else {
           glareEl.style.opacity = sunGlareSmooth.toFixed(3);
         }
+      }
+      if (muzzleFlashTimer > 0 && Number.isFinite(dt)) {
+        muzzleFlashTimer = Math.max(0, muzzleFlashTimer - dt);
+        muzzleFlashLight.intensity =
+          muzzleFlashTimer > 0 ? muzzleFlashPeakIntensity * (muzzleFlashTimer / 0.055) : 0;
+      } else if (muzzleFlashLight.intensity > 0) {
+        muzzleFlashLight.intensity = 0;
       }
       if (explosionShakeTimer > 0 && Number.isFinite(dt)) {
         explosionShakeTimer = Math.max(0, explosionShakeTimer - dt);
@@ -8783,7 +8797,8 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
                 false,
                 true
               );
-              triggerExplosionCameraShake(1.6, 18);
+              triggerExplosionCameraShake(1.2, 22);
+              triggerMuzzleFlashLight(round.origin, true);
               audio.playTankCannonShot();
               if (inMultiplayerCombat) {
                 roomSessionRef.current?.emitSoundEvent(
@@ -8809,6 +8824,7 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
                 round.dir,
                 activeVehicle.colliderBox
               );
+              triggerMuzzleFlashLight(round.origin, false);
               audio.playUnifiedGunshot('heavy');
               if (inMultiplayerCombat) {
                 roomSessionRef.current?.emitSoundEvent(
@@ -9119,6 +9135,7 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
               round.dir,
               activeAircraft.colliderBox
             );
+            triggerMuzzleFlashLight(round.origin, false);
             audio.playUnifiedGunshot('heavy');
             if (inMultiplayerCombat) {
               roomSessionRef.current?.emitSoundEvent(
@@ -11762,6 +11779,7 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
           if (!soldier.getMuzzleWorldPosition(_muzzleWorld)) {
             weapons.muzzlePoint.getWorldPosition(_muzzleWorld);
           }
+          triggerMuzzleFlashLight(_muzzleWorld, activeSpec.weaponClass === 'launcher');
           weapons.ejectionPoint.getWorldPosition(_ejectWorld);
           if (activeWeapon !== 'bazooka' && activeWeapon !== 'at4' && activeWeapon !== 'jokr') {
             barrelHeat = Math.min(1, barrelHeat + 0.28);
@@ -12042,7 +12060,6 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
           camera.position.z
         );
         lastWindStrength = envState.windStrength;
-        tacticalEcosystem.update(delta, elapsed);
         updateVehicleGroundEffects(delta);
         surfaceEffects.update(delta);
         debrisPhysics.update(delta);
@@ -12409,7 +12426,6 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
       vehicleExplosions.dispose();
       aiBotSystem.dispose();
       aiBotSystemRef.current = null;
-      tacticalEcosystem.dispose();
       campEnv.dispose();
       capRingGeo.dispose();
       capFillGeo.dispose();
@@ -12438,6 +12454,8 @@ const CampViewportInner: React.FC<CampViewportProps> = ({
       if (cinematicPipelineRef.current === cinematicPipeline) {
         cinematicPipelineRef.current = null;
       }
+      scene.remove(muzzleFlashLight);
+      muzzleFlashLight.dispose();
       renderer.dispose();
       if (canvasEl.parentNode === container) {
         container.removeChild(canvasEl);

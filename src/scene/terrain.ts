@@ -672,15 +672,15 @@ export function createTerrainMesh(textures: ProceduralTextureSet): THREE.Mesh {
   const uvs = new Float32Array(vertCount * 2);
   const colors = new Float32Array(vertCount * 3);
 
-  const cDesertSand = new THREE.Color('#FFFFFF');
-  const cDesertDuneShadow = new THREE.Color('#F3E7D7');
-  const cDirtAlley = new THREE.Color('#EDEFE6');
-  const cRoadShoulder = new THREE.Color('#A7B0C4');
-  const cAsphalt = new THREE.Color('#707A8F');
-  const cMudBank = new THREE.Color('#949391');
-  const cRiverBed = new THREE.Color('#565759');
-  const cBaseGravel = new THREE.Color('#C4CCD8');
-  const cDirtRoad = new THREE.Color('#C8A06D');
+  const cDesertSand = new THREE.Color('#C8B088');
+  const cDesertDuneShadow = new THREE.Color('#B59B72');
+  const cDirtAlley = new THREE.Color('#B59B72');
+  const cRoadShoulder = new THREE.Color('#9E825E');
+  const cAsphalt = new THREE.Color('#54504B');
+  const cMudBank = new THREE.Color('#7D6E5D');
+  const cRiverBed = new THREE.Color('#54504B');
+  const cBaseGravel = new THREE.Color('#7D6E5D');
+  const cDirtRoad = new THREE.Color('#9E825E');
   const cTmp = new THREE.Color();
 
   const span = WORLD_HALF_EXTENT * 2;
@@ -766,8 +766,8 @@ export function createTerrainMesh(textures: ProceduralTextureSet): THREE.Mesh {
     map: textures.groundAlbedo,
     bumpMap: textures.groundBump,
     bumpScale: 0.08,
-    roughness: 0.94,
-    metalness: 0.02,
+    roughness: 0.95,
+    metalness: 0.0,
     vertexColors: true,
   });
 

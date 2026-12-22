@@ -178,53 +178,45 @@ export function buildRebelCampAndEastCity(
     color: 0xffffff, roughness: 0.96, metalness: 0.0,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
   }));
-  applySquadSurfaceShader(dirtTrackMat, 'ground', { tint: 0xd2b890, freq: 0.125, macroStrength: 0.16, cacheTag: 'rebel-dirt-track' });
+  applySquadSurfaceShader(dirtTrackMat, 'ground', { tint: 0x9e825e, freq: 0.125, macroStrength: 0.16, cacheTag: 'rebel-dirt-track' });
 
   const courtyardDustMat = trackMat(new THREE.MeshStandardMaterial({
-    color: 0xffffff, roughness: 0.96, metalness: 0.0,
+    color: 0xffffff, roughness: 0.95, metalness: 0.0,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
   }));
-  applySquadSurfaceShader(courtyardDustMat, 'ground', { tint: 0xc5a87e, freq: 0.11, macroStrength: 0.15, cacheTag: 'rebel-courtyard' });
+  applySquadSurfaceShader(courtyardDustMat, 'ground', { tint: 0xb59b72, freq: 0.11, macroStrength: 0.15, cacheTag: 'rebel-courtyard' });
 
-  const bermMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.97, metalness: 0.0 }));
-  applySquadSurfaceShader(bermMat, 'ground', { tint: 0xba9c72, freq: 0.15, macroStrength: 0.18, cacheTag: 'rebel-berm' });
+  const bermMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0.0 }));
+  applySquadSurfaceShader(bermMat, 'ground', { tint: 0x9e825e, freq: 0.15, macroStrength: 0.18, cacheTag: 'rebel-berm' });
 
-  const mudBrickMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.02 }));
-  applySquadSurfaceShader(mudBrickMat, 'wall', { tint: 0xd7c1a0, freq: 0.24, baseDustHeight: 2.2, cacheTag: 'rebel-mudbrick' });
+  const mudBrickMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 }));
+  applySquadSurfaceShader(mudBrickMat, 'wall', { tint: 0xd4c3a3, freq: 0.24, baseDustHeight: 2.2, cacheTag: 'rebel-mudbrick' });
 
-  const plasterMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0.03 }));
-  applySquadSurfaceShader(plasterMat, 'wall', { tint: 0xc8c0b0, freq: 0.22, baseDustHeight: 1.9, cacheTag: 'rebel-plaster' });
+  const plasterMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 }));
+  applySquadSurfaceShader(plasterMat, 'wall', { tint: 0xb8b0a2, freq: 0.22, baseDustHeight: 1.9, cacheTag: 'rebel-plaster' });
 
-  const ochreWallMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.02 }));
-  applySquadSurfaceShader(ochreWallMat, 'wall', { tint: 0xc8a77b, freq: 0.25, baseDustHeight: 2.2, cacheTag: 'rebel-ochre' });
+  const ochreWallMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 }));
+  applySquadSurfaceShader(ochreWallMat, 'wall', { tint: 0xba946c, freq: 0.25, baseDustHeight: 2.2, cacheTag: 'rebel-ochre' });
 
-  const roofConcreteMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xb3a794, roughness: 0.94, metalness: 0.02 }));
-  applySquadSurfaceShader(roofConcreteMat, 'wall', { tint: 0xb8aa95, freq: 0.26, baseDustHeight: 0, cacheTag: 'rebel-roof' });
+  const roofConcreteMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xb8b0a2, roughness: 0.9, metalness: 0.04 }));
+  applySquadSurfaceShader(roofConcreteMat, 'wall', { tint: 0xb8b0a2, freq: 0.26, baseDustHeight: 0, cacheTag: 'rebel-roof' });
 
   const blueTex = createCorrugatedMetalTexture('#607587', '#3E4F5C', '#869CAE');
   if (blueTex) trackTex(blueTex);
   const warehouseWallMat = trackMat(new THREE.MeshStandardMaterial({
-    color: blueTex ? 0xffffff : 0x607587, map: blueTex ?? undefined, roughness: 0.62, metalness: 0.36,
+    color: blueTex ? 0xffffff : 0x607587, map: blueTex ?? undefined, roughness: 0.68, metalness: 0.4,
   }));
   const warehouseRoofMat = trackMat(new THREE.MeshStandardMaterial({
-    color: 0x4b5e6d, roughness: 0.56, metalness: 0.42, side: THREE.DoubleSide,
+    color: 0x4a4d4e, roughness: 0.62, metalness: 0.4, side: THREE.DoubleSide,
   }));
-  const steelFrameMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.68, metalness: 0.55 }));
+  const steelFrameMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x4a4d4e, roughness: 0.68, metalness: 0.4 }));
   const openingDarkMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x1e1d1b }));
-  const sandbagMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xab9775 }));
-  const hescoMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x9c896a, roughness: 0.95, metalness: 0.05 }));
-  const timberMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x6c5338 }));
-  const rustMetalMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x6f5544 }));
-  const crateWoodMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x967c56 }));
-  const drumRustMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x7e4a34 }));
-  const drumBlueMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x3a5d7c }));
-  const tireMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x242423 }));
+  const sandbagMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xc2b088 }));
+  const hescoMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xb59b72, roughness: 0.92, metalness: 0.05 }));
+  const timberMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x5c4938 }));
+  const rustMetalMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x8c583a }));
+  const crateWoodMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x5c4938 }));
   const flagMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x3c342b, side: THREE.DoubleSide }));
-  const camoTex = createCamoNetTexture();
-  if (camoTex) trackTex(camoTex);
-  const camoNetMat = trackMat(new THREE.MeshLambertMaterial({
-    color: camoTex ? 0xffffff : 0x6a654a, map: camoTex ?? undefined, side: THREE.DoubleSide,
-  }));
 
   // =========================================================================
   // 1. EAST HIGHWAY CONNECTOR ("طريق معسكر المتمردين شرقاً") + DIRT APPROACH
@@ -485,87 +477,7 @@ export function buildRebelCampAndEastCity(
   addCompoundBuilding(706 + campShiftX, 46, 12, 9, 4.3, -0.05, mudBrickMat, false);
   addCompoundBuilding(736 + campShiftX, 52, 14, 11, 5.6, 0.05, plasterMat, false);
 
-  // Camo shelters
-  for (const [sx, sz, sw, sd, ry] of [
-    [664 + campShiftX, -22, 11, 8.5, 0.1],
-    [648 + campShiftX, 22, 10, 7.5, -0.14],
-  ] as const) {
-    const sh = new THREE.Group();
-    sh.position.set(sx, 0, sz);
-    sh.rotation.y = ry;
-    const canopy = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(sw, 0.18, sd)), camoNetMat);
-    canopy.position.y = 3.2;
-    sh.add(canopy);
-    for (const px of [-sw * 0.45, sw * 0.45]) {
-      for (const pz of [-sd * 0.45, sd * 0.45]) {
-        const pole = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.11, 0.11, 3.2, 6)), steelFrameMat);
-        pole.position.set(px, 1.6, pz);
-        sh.add(pole);
-      }
-    }
-    group.add(sh);
-  }
-
-  // Props (Instanced crates, drums, tires)
-  const dummy = new THREE.Object3D();
-  const crateSpots: ReadonlyArray<[number, number, number, number]> = [
-    [638, -28, 0.2, 1.2], [639.8, -27.2, 0.1, 1.0], [694, -18, 0.15, 1.3],
-    [708, 26, 0.3, 1.2], [658, 12, 0.1, 1.0], [612, -14, 0, 1.1],
-    [612, 14, 0.2, 1.0], [672, 68, -0.1, 1.2], [689, 68, 0.25, 1.1],
-  ];
-  const crateInst = new THREE.InstancedMesh(trackGeo(new THREE.BoxGeometry(1.5, 1.15, 1.25)), crateWoodMat, crateSpots.length);
-  crateSpots.forEach(([x, z, ry, sc], i) => {
-    dummy.position.set(x + campShiftX, 0.575 * sc, z);
-    dummy.rotation.set(0, ry, 0);
-    dummy.scale.setScalar(sc);
-    dummy.updateMatrix();
-    crateInst.setMatrixAt(i, dummy.matrix);
-  });
-  crateInst.instanceMatrix.needsUpdate = true;
-  group.add(crateInst);
-
-  const drumGeo = trackGeo(new THREE.CylinderGeometry(0.32, 0.32, 0.92, 10));
-  const rustDrumSpots: ReadonlyArray<[number, number]> = [
-    [644, -22], [644.9, -22.5], [704, -24], [704.9, -24.4], [624, 18], [698, 22],
-  ];
-  const rustInst = new THREE.InstancedMesh(drumGeo, drumRustMat, rustDrumSpots.length);
-  rustDrumSpots.forEach(([x, z], i) => {
-    dummy.position.set(x + campShiftX, 0.46, z);
-    dummy.rotation.set(0, i * 0.7, 0);
-    dummy.scale.setScalar(1);
-    dummy.updateMatrix();
-    rustInst.setMatrixAt(i, dummy.matrix);
-  });
-  rustInst.instanceMatrix.needsUpdate = true;
-  group.add(rustInst);
-
-  const blueDrumSpots: ReadonlyArray<[number, number]> = [[706, -12], [706.8, -12.6], [668, 30], [668.9, 30.2]];
-  const blueInst = new THREE.InstancedMesh(drumGeo, drumBlueMat, blueDrumSpots.length);
-  blueDrumSpots.forEach(([x, z], i) => {
-    dummy.position.set(x + campShiftX, 0.46, z);
-    dummy.rotation.set(0, i * 0.9, 0);
-    dummy.scale.setScalar(1);
-    dummy.updateMatrix();
-    blueInst.setMatrixAt(i, dummy.matrix);
-  });
-  blueInst.instanceMatrix.needsUpdate = true;
-  group.add(blueInst);
-
-  const tireGeo = trackGeo(new THREE.TorusGeometry(0.42, 0.16, 6, 12));
-  const tireSpots: ReadonlyArray<[number, number, number]> = [
-    [597, -9.8, 0.16], [597, -9.8, 0.48], [597, 9.8, 0.16], [597, 9.8, 0.48],
-    [674, 80, 0.16], [686, 80, 0.16],
-  ];
-  const tireInst = new THREE.InstancedMesh(tireGeo, tireMat, tireSpots.length);
-  tireSpots.forEach(([x, z, y], i) => {
-    dummy.position.set(x + campShiftX, y, z);
-    dummy.rotation.set(Math.PI * 0.5, 0, i * 0.5);
-    dummy.scale.setScalar(1);
-    dummy.updateMatrix();
-    tireInst.setMatrixAt(i, dummy.matrix);
-  });
-  tireInst.instanceMatrix.needsUpdate = true;
-  group.add(tireInst);
+  // Outdoor camo shelters, crates, drums/barrels, and tires intentionally omitted for clean ground.
 
   // Flagpole
   const poleX = 676 + campShiftX;

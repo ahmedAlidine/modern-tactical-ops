@@ -28,25 +28,25 @@ export const SKY_DOME_RADIUS_M = 450;
 export const MAIN_CAMERA_FAR_M = 600;
 
 export const CLEAR_DAY_ATMOSPHERE: ClearDayAtmosphereConfig = {
-  // High-noon blazing desert sun nearly overhead for crisp bright daylight visibility
-  sunPosition: { x: 18, y: 120, z: 24 },
-  sunLightColor: 0xfff8e8,
-  sunLightIntensity: 2.65,
-  // Bright clear sky bounce fill so shadowed facades stay vivid and readable at noon
-  skyFillPosition: { x: -45, y: 105, z: 65 },
-  skyFillColor: 0xcbe2fa,
-  skyFillIntensity: 0.34,
-  hemiSkyColor: 0xbfe0ff,
-  hemiGroundColor: 0xd0b88f,
-  hemiIntensity: 1.05,
-  horizonColor: 0xdbeeff,
-  midSkyColor: 0x7cb8f0,
-  zenithColor: 0x2f7dd1,
-  fogColor: 0xdbeeff,
-  fogDensity: 0.0018,
-  fogNear: 340,
-  fogFar: 1180,
-  toneMappingExposure: 1.12,
+  // Low-angled harsh Middle Eastern desert sun matching Squad (Fallujah / Mutaha)
+  sunPosition: { x: 120, y: 160, z: 80 },
+  sunLightColor: 0xfff1d6,
+  sunLightIntensity: 2.2,
+  // Soft warm-neutral atmospheric fill so shaded concrete facades remain readable
+  skyFillPosition: { x: -85, y: 95, z: -60 },
+  skyFillColor: 0xd0c6b4,
+  skyFillIntensity: 0.24,
+  hemiSkyColor: 0xb5c7d3,
+  hemiGroundColor: 0xb89f78,
+  hemiIntensity: 0.85,
+  horizonColor: 0xd8c7a8,
+  midSkyColor: 0xb7b9ab,
+  zenithColor: 0x8ca6bd,
+  fogColor: 0xd8c7a8,
+  fogDensity: 0.0022,
+  fogNear: 300,
+  fogFar: 1100,
+  toneMappingExposure: 1.05,
 };
 
 export function normalizeVec3(v: Vec3Tuple): Vec3Tuple {

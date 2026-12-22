@@ -100,7 +100,7 @@ export const WhizVignetteOverlay: React.FC<WhizVignetteOverlayProps> = ({
             ? 'opacity 0.35s ease'
             : 'opacity 0.1s ease-out',
         background:
-          'radial-gradient(ellipse 76% 74% at 50% 50%, rgba(0, 0, 0, 0) 64%, rgba(6, 7, 10, 0.28) 82%, rgba(2, 2, 4, 0.72) 100%)',
+          'radial-gradient(ellipse 76% 74% at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(28, 22, 14, 0.30) 82%, rgba(12, 9, 6, 0.76) 100%)',
       }}
     />
   );

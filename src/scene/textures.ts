@@ -149,16 +149,16 @@ export function createProceduralTextures(
 
       const microNoise = fastRand();
 
-      // Procedural desert sand gradients centered on #C2AE8E (194,174,142) with subtle warm variation
+      // Procedural desert sand gradients centered on #C8B088 (200,176,136) with subtle warm variation
       const crest = Math.max(0, Math.min(1, 0.5 + rippleWave * 0.38));
       const warmMix = smoothstep(0.08, 0.92, mottle);
-      // #B29E7F (178,158,127) -> #C2AE8E (194,174,142) -> #CCB999 (204,185,153)
-      const sandR = 180 + warmMix * 16 + crest * 10 + (microNoise - 0.5) * 12;
-      const sandG = 160 + warmMix * 15 + crest * 10 + (microNoise - 0.5) * 11;
-      const sandB = 128 + warmMix * 14 + crest * 10 + (microNoise - 0.5) * 9;
-      const r = Math.max(138, Math.min(255, Math.round(sandR)));
-      const g = Math.max(120, Math.min(255, Math.round(sandG)));
-      const b = Math.max(94, Math.min(255, Math.round(sandB)));
+      // #B59B72 (181,155,114) -> #C8B088 (200,176,136) -> #D2BC96 (210,188,150)
+      const sandR = 183 + warmMix * 17 + crest * 10 + (microNoise - 0.5) * 12;
+      const sandG = 158 + warmMix * 18 + crest * 11 + (microNoise - 0.5) * 11;
+      const sandB = 118 + warmMix * 18 + crest * 11 + (microNoise - 0.5) * 9;
+      const r = Math.max(132, Math.min(255, Math.round(sandR)));
+      const g = Math.max(114, Math.min(255, Math.round(sandG)));
+      const b = Math.max(88, Math.min(255, Math.round(sandB)));
 
       const idx4 = (rowBase + x) * 4;
       gData[idx4] = r;
@@ -180,13 +180,13 @@ export function createProceduralTextures(
   gCtx.putImageData(gImg, 0, 0);
   bCtx.putImageData(bImg, 0, 0);
 
-  // Gaussian-distributed sand grains & small desert pebbles (#8C7758 & #A68F6D)
+  // Gaussian-distributed sand grains & small desert pebbles (#7D6E5D & #A6967E)
   const gaussianRand = () => {
     const u1 = Math.max(1e-7, rand());
     const u2 = rand();
     return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(TAU * u2);
   };
-  const grainColors = ['#8C7758', '#A68F6D'] as const;
+  const grainColors = ['#7D6E5D', '#A6967E'] as const;
   const clusterCount = lowEnd ? 32 : 64;
   const grainsPerCluster = lowEnd ? 40 : 75;
   for (let cl = 0; cl < clusterCount; cl++) {
@@ -213,8 +213,8 @@ export function createProceduralTextures(
   gCtx.globalAlpha = 1;
 
   // Curved armored tire/track ruts using sinusoidal curves x(t) = x0 + A * sin(omega * t)
-  // Darker dirt path tone #9E8B6E
-  gCtx.strokeStyle = '#9E8B6E';
+  // Packed dirt vehicle track ruts (#9E825E)
+  gCtx.strokeStyle = '#9E825E';
   gCtx.globalAlpha = 0.46;
   bCtx.strokeStyle = 'rgba(72, 72, 72, 0.38)';
   const trackPaths = [

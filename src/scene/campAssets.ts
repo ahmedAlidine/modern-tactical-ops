@@ -103,7 +103,7 @@ export function createCampAssetPalette(
     trackMat,
     oliveMetal: trackMat(
       new THREE.MeshLambertMaterial({
-        color: 0x9e8e72,
+        color: 0x4b5320,
         map: sceneTextures?.armorAlbedo ?? null,
         bumpMap: sceneTextures?.armorBump ?? null,
         bumpScale: 0.014,
@@ -111,7 +111,7 @@ export function createCampAssetPalette(
     ),
     darkOliveMetal: trackMat(
       new THREE.MeshLambertMaterial({
-        color: 0x7c6f59,
+        color: 0x3d441a,
         map: sceneTextures?.armorAlbedo ?? null,
         bumpMap: sceneTextures?.armorBump ?? null,
         bumpScale: 0.014,
@@ -138,11 +138,11 @@ export function createCampAssetPalette(
           map: sceneTextures?.concreteAlbedo ?? null,
           bumpMap: sceneTextures?.concreteBump ?? null,
           bumpScale: 0.024,
-          color: 0x9c968b,
+          color: 0x9e9990,
         })
       );
       applySquadSurfaceShader(mat, 'wall', {
-        tint: 0x9c968b,
+        tint: 0x9e9990,
         freq: 0.26,
         baseDustHeight: 1.4,
         cacheTag: 'wall-tri-lam-v2',
@@ -180,7 +180,7 @@ export function createCampAssetPalette(
     ),
     woodTimber: trackMat(
       new THREE.MeshLambertMaterial({
-        color: 0x3a424b,
+        color: 0x5c4938,
         bumpMap: sceneTextures?.steelBump ?? null,
         bumpScale: 0.012,
       })
@@ -190,7 +190,7 @@ export function createCampAssetPalette(
         map: sceneTextures?.armorAlbedo ?? null,
         bumpMap: sceneTextures?.armorBump ?? null,
         bumpScale: 0.016,
-        color: 0x424a52,
+        color: 0x5c4938,
       })
     ),
     sandbagMat: (() => {
@@ -199,20 +199,20 @@ export function createCampAssetPalette(
           map: sceneTextures?.concreteAlbedo ?? null,
           bumpMap: sceneTextures?.concreteBump ?? null,
           bumpScale: 0.02,
-          color: 0x9c968b,
+          color: 0xc2b088,
         })
       );
       applySquadSurfaceShader(mat, 'wall', {
-        tint: 0x9c968b,
+        tint: 0xc2b088,
         freq: 0.26,
         baseDustHeight: 1.4,
-        cacheTag: 'wall-tri-lam-v2',
+        cacheTag: 'wall-tri-lam-sandbag-v2',
       });
       return mat;
     })(),
     gunmetal: trackMat(
       new THREE.MeshLambertMaterial({
-        color: 0x3b3c39,
+        color: 0x4a4d4e,
         bumpMap: sceneTextures?.steelBump ?? null,
         bumpScale: 0.01,
       })
@@ -227,7 +227,7 @@ export function createCampAssetPalette(
     ),
     drumRed: trackMat(
       new THREE.MeshLambertMaterial({
-        color: 0xd97706,
+        color: 0x8c583a,
         bumpMap: sceneTextures?.armorBump ?? null,
         bumpScale: 0.014,
       })

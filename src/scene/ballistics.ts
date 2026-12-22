@@ -434,7 +434,7 @@ export function createBallisticSystem(
   rearEmberInst.frustumCulled = false;
 
   const bullets: BulletSlot[] = [];
-  _colorTmp.setRGB(1, 0.78, 0.35);
+  _colorTmp.setRGB(1.0, 0.682, 0.259); // #FFAE42 luminous tracer
   for (let i = 0; i < MAX_BULLETS; i++) {
     bullets.push({
       active: false,
@@ -507,7 +507,7 @@ export function createBallisticSystem(
   sparkInst.frustumCulled = false;
 
   const sparks: SparkSlot[] = [];
-  _colorTmp.setRGB(1, 0.7, 0.22);
+  _colorTmp.setRGB(1.0, 0.682, 0.259);
   for (let i = 0; i < MAX_SPARKS; i++) {
     sparks.push({
       active: false,
@@ -517,9 +517,9 @@ export function createBallisticSystem(
       maxAge: 0.35,
       baseScale: 1,
       maxScale: 1,
-      r: 1,
-      g: 0.7,
-      b: 0.22,
+      r: 1.0,
+      g: 0.682,
+      b: 0.259,
       gravity: 11,
       drag: 0.97,
     });
@@ -633,7 +633,7 @@ export function createBallisticSystem(
   smokeInst.frustumCulled = false;
 
   const smokes: SmokeSlot[] = [];
-  _colorTmp.setRGB(0.84, 0.81, 0.76);
+  _colorTmp.setRGB(0.847, 0.78, 0.659); // #D8C7A8 desert dust smoke
   for (let i = 0; i < MAX_SMOKES; i++) {
     smokes.push({
       active: false,
@@ -643,9 +643,9 @@ export function createBallisticSystem(
       maxAge: 0.5,
       startScale: 0.4,
       endScale: 1.5,
-      r: 0.84,
-      g: 0.81,
-      b: 0.76,
+      r: 0.847,
+      g: 0.78,
+      b: 0.659,
       gravity: 0,
       windScale: 0.45,
     });
@@ -1002,9 +1002,9 @@ export function createBallisticSystem(
           isConcrete ? 0.58 : 0.66,
           isConcrete ? 0.46 : 0.58,
           isConcrete ? 1.48 : 1.65,
-          isConcrete ? 0.72 : 0.85,
-          isConcrete ? 0.72 : 0.73,
-          isConcrete ? 0.7 : 0.51,
+          isConcrete ? 0.72 : 0.784, // #C8B088 desert sand dust cloud
+          isConcrete ? 0.70 : 0.69,
+          isConcrete ? 0.66 : 0.533,
           isConcrete ? 5.6 : 6.8,
           0.25
         );
@@ -1087,7 +1087,7 @@ export function createBallisticSystem(
       _mat4Tmp.compose(b.pos, b.quat, _scaleTmp);
       tracerTailInst.setMatrixAt(idx, _mat4Tmp);
       rearEmberInst.setMatrixAt(idx, _mat4Tmp);
-      _colorTmp.setRGB(1.0, 0.72, 0.22);
+      _colorTmp.setRGB(1.0, 0.682, 0.259); // #FFAE42
       tracerTailInst.setColorAt(idx, _colorTmp);
       rearEmberInst.setColorAt(idx, _colorTmp);
     } else {
@@ -1868,9 +1868,9 @@ export function createBallisticSystem(
                 ? Math.max(0, 1 - (b.age - b.maxAge * 0.55) / (b.maxAge * 0.45))
                 : 1;
             if (b.isAircraftMg) {
-              _colorTmp.setRGB(fade, fade * 0.76, fade * 0.3);
+              _colorTmp.setRGB(fade * 1.0, fade * 0.682, fade * 0.259);
             } else {
-              _colorTmp.setRGB(fade, fade * 0.68, fade * 0.18);
+              _colorTmp.setRGB(fade * 1.0, fade * 0.682, fade * 0.259);
             }
             tracerTailInst.setColorAt(i, _colorTmp);
             rearEmberInst.setColorAt(i, _colorTmp);

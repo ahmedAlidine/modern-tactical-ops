@@ -403,8 +403,8 @@ export function createCentralAirfield(
         map,
         bumpMap,
         bumpScale: 0.05,
-        roughness: 0.9,
-        metalness: 0.04,
+        roughness: 0.95,
+        metalness: 0.0,
         polygonOffset: true,
         polygonOffsetFactor: -1,
         polygonOffsetUnits: polyUnit,
@@ -449,15 +449,15 @@ export function createCentralAirfield(
     return mat;
   };
 
-  const squadRoadMat = makeSquadAsphaltMat(campRoadTex, 6, 1, 0x9c968b, -1, false);
-  const runwayAsphaltMat = makeSquadAsphaltMat(runwayTex, 2.5, 28, 0x5c6166, -2, true);
-  const taxiAsphaltMat = makeSquadAsphaltMat(runwayTex, 1.8, 12, 0x62676d, -2, true);
-  const shoulderMat = makeSquadAsphaltMat(shoulderTex, 0.5, 22, 0x7e7d78, -1, true);
-  const apronMat = makeConcreteMat(14, 10, -1, 0xcac3b6);
-  const baySlabMat = makeConcreteMat(5, 5, -2, 0xd8d2c6);
+  const squadRoadMat = makeSquadAsphaltMat(campRoadTex, 6, 1, 0x54504b, -1, false);
+  const runwayAsphaltMat = makeSquadAsphaltMat(runwayTex, 2.5, 28, 0x54504b, -2, true);
+  const taxiAsphaltMat = makeSquadAsphaltMat(runwayTex, 1.8, 12, 0x5c5751, -2, true);
+  const shoulderMat = makeSquadAsphaltMat(shoulderTex, 0.5, 22, 0x7d6e5d, -1, true);
+  const apronMat = makeConcreteMat(14, 10, -1, 0xb8b0a2);
+  const baySlabMat = makeConcreteMat(5, 5, -2, 0x9e9990);
   const curbLineMat = trackMat(
     new THREE.MeshBasicMaterial({
-      color: 0x868178,
+      color: 0x7d6e5d,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -2,
@@ -466,16 +466,16 @@ export function createCentralAirfield(
 
   const gravelPadMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xc2b08e,
-      roughness: 0.96,
-      metalness: 0.02,
+      color: 0xb59b72,
+      roughness: 0.95,
+      metalness: 0.0,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1,
     })
   );
   applySquadSurfaceShader(gravelPadMat, 'ground', {
-    tint: 0xd0be9d,
+    tint: 0xb59b72,
     freq: 0.14,
     baseDustHeight: 0,
     cacheTag: 'camp-gravel-pad',

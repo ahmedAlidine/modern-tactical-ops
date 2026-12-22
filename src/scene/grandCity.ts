@@ -182,15 +182,15 @@ export function buildGrandCity(): DestroyedCityBuild {
   const asphaltMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.9,
-      metalness: 0.03,
+      roughness: 0.95,
+      metalness: 0.0,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -2,
     })
   );
   applySquadSurfaceShader(asphaltMat, 'asphalt', {
-    tint: 0xc9ced6,
+    tint: 0x54504b,
     freq: 0.145,
     cacheTag: 'gc2-asphalt',
   });
@@ -198,15 +198,15 @@ export function buildGrandCity(): DestroyedCityBuild {
   const secondaryRoadMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.93,
-      metalness: 0.02,
+      roughness: 0.95,
+      metalness: 0.0,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1,
     })
   );
   applySquadSurfaceShader(secondaryRoadMat, 'asphalt', {
-    tint: 0xd4cfc4,
+    tint: 0x6b645c,
     freq: 0.17,
     cacheTag: 'gc2-sec-road',
   });
@@ -214,7 +214,7 @@ export function buildGrandCity(): DestroyedCityBuild {
   const dirtTrackMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.97,
+      roughness: 0.95,
       metalness: 0.0,
       polygonOffset: true,
       polygonOffsetFactor: -1,
@@ -222,7 +222,7 @@ export function buildGrandCity(): DestroyedCityBuild {
     })
   );
   applySquadSurfaceShader(dirtTrackMat, 'ground', {
-    tint: 0xd2b890,
+    tint: 0x9e825e,
     freq: 0.125,
     macroStrength: 0.15,
     cacheTag: 'gc2-dirt-track',
@@ -232,14 +232,14 @@ export function buildGrandCity(): DestroyedCityBuild {
     new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.95,
-      metalness: 0.01,
+      metalness: 0.0,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1,
     })
   );
   applySquadSurfaceShader(urbanGroundMat, 'ground', {
-    tint: 0xded1b7,
+    tint: 0xc8b088,
     freq: 0.14,
     cacheTag: 'gc2-urban-ground',
   });
@@ -262,70 +262,70 @@ export function buildGrandCity(): DestroyedCityBuild {
   });
 
   const wallSandMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.02 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 })
   );
   applySquadSurfaceShader(wallSandMat, 'wall', {
-    tint: 0xe3d1b3,
+    tint: 0xd4c3a3,
     freq: 0.24,
     baseDustHeight: 2.0,
     cacheTag: 'gc2-wall-sand',
   });
 
   const wallOchreMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.02 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 })
   );
   applySquadSurfaceShader(wallOchreMat, 'wall', {
-    tint: 0xd3b88e,
+    tint: 0xba946c,
     freq: 0.25,
     baseDustHeight: 2.2,
     cacheTag: 'gc2-wall-ochre',
   });
 
   const wallPlasterMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0.03 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 })
   );
   applySquadSurfaceShader(wallPlasterMat, 'wall', {
-    tint: 0xd2cab9,
+    tint: 0xb8b0a2,
     freq: 0.22,
     baseDustHeight: 1.8,
     cacheTag: 'gc2-wall-plaster',
   });
 
   const roofMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0.02 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.04 })
   );
   applySquadSurfaceShader(roofMat, 'wall', {
-    tint: 0xc2b29a,
+    tint: 0xb8b0a2,
     freq: 0.26,
     baseDustHeight: 0,
     cacheTag: 'gc2-roof',
   });
 
   const wallLowMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94, metalness: 0.02 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.05 })
   );
   applySquadSurfaceShader(wallLowMat, 'wall', {
-    tint: 0xc8b99f,
+    tint: 0xb59b72,
     freq: 0.25,
     baseDustHeight: 1.4,
     cacheTag: 'gc2-wall-low',
   });
 
   const trimMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0.03 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 })
   );
   applySquadSurfaceShader(trimMat, 'wall', {
-    tint: 0x9e907a,
+    tint: 0x5c4938,
     freq: 0.3,
     baseDustHeight: 0.8,
     cacheTag: 'gc2-trim',
   });
 
   const civicStoneMat = trackMat(
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0.05 })
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 })
   );
   applySquadSurfaceShader(civicStoneMat, 'wall', {
-    tint: 0xebe4d6,
+    tint: 0xd4c3a3,
     freq: 0.2,
     baseDustHeight: 1.5,
     cacheTag: 'gc2-civic',
@@ -365,8 +365,8 @@ export function buildGrandCity(): DestroyedCityBuild {
   });
   const parkPathMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xded1b7,
-      roughness: 0.96,
+      color: 0xc8b088,
+      roughness: 0.95,
       metalness: 0.0,
       polygonOffset: true,
       polygonOffsetFactor: -2,
@@ -1310,67 +1310,8 @@ export function buildGrandCity(): DestroyedCityBuild {
   addWorldMeadow(1095, 182, 350, 56, 0.014);
   addWorldMeadow(1262, 0, 54, 340, 0.014);
 
-  // Filter city grass tufts & bushes so zero foliage spawns inside any building footprint
-  const allGrassSpots: GroundVegetationSpot[] = cityGrassSpots.filter((g) =>
-    isClearOfBuildingsLocal(g.x - ox, g.z, 0.8)
-  );
-  const allBushSpots: GroundVegetationSpot[] = cityBushSpots.filter((b) =>
-    isClearOfBuildingsLocal(b.x - ox, b.z, 1.5)
-  );
-
-  const pushOuterGroundVeg = (wx: number, wz: number, grassCount: number, bushCount: number, spread: number) => {
-    if (isInsideCentralAirfield(wx, wz, 8) || isInsideRebelCamp(wx, wz, 10)) return;
-    if (Math.abs(wz) < 12 && wx > -75 && wx < 940) return; // keep highway asphalt clear
-    const gy = groundHeightAt(wx, wz);
-    for (let i = 0; i < grassCount; i++) {
-      const ang = rand() * Math.PI * 2;
-      const dist = rand() * spread;
-      const gx = wx + Math.cos(ang) * dist;
-      const gz = wz + Math.sin(ang) * dist;
-      if (isInsideCentralAirfield(gx, gz, 5) || isInsideRebelCamp(gx, gz, 6)) continue;
-      if (!isClearOfBuildingsLocal(gx - ox, gz, 0.8)) continue;
-      allGrassSpots.push({
-        x: gx,
-        y: groundHeightAt(gx, gz),
-        z: gz,
-        scale: 0.9 + rand() * 0.85,
-        yaw: rand() * Math.PI * 2,
-        tintIndex: Math.floor(rand() * 5),
-      });
-    }
-    for (let i = 0; i < bushCount; i++) {
-      const ang = rand() * Math.PI * 2;
-      const dist = 1.6 + rand() * (spread * 0.8);
-      const bx = wx + Math.cos(ang) * dist;
-      const bz = wz + Math.sin(ang) * dist;
-      if (isInsideCentralAirfield(bx, bz, 6) || isInsideRebelCamp(bx, bz, 7)) continue;
-      if (!isClearOfBuildingsLocal(bx - ox, bz, 1.5)) continue;
-      allBushSpots.push({
-        x: bx,
-        y: gy,
-        z: bz,
-        scale: 0.72 + rand() * 0.65,
-        yaw: rand() * Math.PI * 2,
-        tintIndex: Math.floor(rand() * 4),
-      });
-    }
-  };
-
-  // Clump grass & small plants naturally around outer hosted tree trunks (trimmed for smooth mobile framerate)
-  for (let i = 0; i < outerLayout.placements.length; i++) {
-    const p = outerLayout.placements[i];
-    pushOuterGroundVeg(p.x, p.z, 2, i % 3 === 0 ? 1 : 0, 5.5);
-  }
-  for (let x = -540; x <= -80; x += 32) {
-    pushOuterGroundVeg(x, -188 - rand() * 18, 3, 1, 14);
-    pushOuterGroundVeg(x, 188 + rand() * 18, 3, 1, 14);
-  }
-  for (let x = 930; x <= 1250; x += 32) {
-    pushOuterGroundVeg(x, -176 - rand() * 18, 3, 1, 14);
-    pushOuterGroundVeg(x, 176 + rand() * 18, 3, 1, 14);
-  }
-
-  const grassLayer = createLushGrassAndPlantsLayer(allGrassSpots, allBushSpots);
+  // Clean ground: keep only hosted GLB trees and palms (omit scattered bushes/grass tufts)
+  const grassLayer = createLushGrassAndPlantsLayer([], []);
   root.add(grassLayer.root);
 
   // Freeze static container matrices for lower mobile CPU traversal overhead
