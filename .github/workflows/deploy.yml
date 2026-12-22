@@ -28,15 +28,10 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm install --legacy-peer-deps
 
       - name: Build project
-        run: npm run build
+        run: npx vite build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
