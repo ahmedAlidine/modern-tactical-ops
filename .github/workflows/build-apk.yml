@@ -21,13 +21,19 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Accept Android SDK licenses (pre-setup)
+        run: |
+          set +o pipefail
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
       - name: Accept Android SDK licenses and install SDK 37
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" || sdkmanager "platforms;android-37" || true
+          set +o pipefail
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37" "build-tools;37.0.0" || yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37" || true
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
