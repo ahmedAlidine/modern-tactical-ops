@@ -4,6 +4,8 @@
   "webDir": "dist",
   "backgroundColor": "#0a0806",
   "server": {
+    "url": "https://ahmedalidine.github.io/modern-tactical-ops/",
+    "cleartext": true,
     "androidScheme": "https"
   },
   "android": {
