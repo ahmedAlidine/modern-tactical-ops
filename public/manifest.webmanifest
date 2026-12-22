@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "القاعدة التكتيكية - Modern Ops",
+  "short_name": "Modern Ops",
+  "description": "القاعدة التكتيكية - Modern Ops: تجربة حرب حديثة تكتيكية ثلاثية الأبعاد بطائرات مقاتلة نفاثة، دبابات حديثة، وترسانة قوات خاصة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "theme_color": "#0c0a09",
+  "background_color": "#0c0a09"
+}

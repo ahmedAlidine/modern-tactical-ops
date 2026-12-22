@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="msapplication-navbutton-color" content="#0c0a09" />
+    <meta name="theme-color" content="#0c0a09" />
+    <title>القاعدة التكتيكية - Modern Ops | MODERN TACTICAL OPS</title>
+    <meta
+      name="description"
+      content="القاعدة التكتيكية - Modern Ops: تجربة حرب حديثة تكتيكية ثلاثية الأبعاد بطائرات مقاتلة نفاثة، دبابات حديثة، وترسانة قوات خاصة"
+    />
+    <meta property="og:title" content="القاعدة التكتيكية - Modern Ops | MODERN TACTICAL OPS" />
+    <meta
+      property="og:description"
+      content="القاعدة التكتيكية - Modern Ops: تجربة حرب حديثة تكتيكية ثلاثية الأبعاد بطائرات مقاتلة نفاثة، دبابات حديثة، وترسانة قوات خاصة"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/assets/aistudio/image_a4af70b6_6a646738.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/aistudio/image_9485eac0__1__c53e3830.jpg" />
+    <link rel="preload" as="image" href="/assets/aistudio/image_614d9fed_684187f6.jpg" />
+    <link rel="preload" as="image" href="/assets/aistudio/image_2e1bda79_af8272f1.jpg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://my-game-26f33-default-rtdb.firebaseio.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-stone-950 text-stone-100 overflow-hidden select-none">
+    <div id="root"></div>
+    <script>
+      (function () {
+        var INITIAL_VERSION = '1.0.31';
+        var STORAGE_KEY = 'installed_game_version';
+
+        // Seed default version on first install ("1.0.31")
+        try {
+          var saved = window.localStorage.getItem(STORAGE_KEY);
+          if (!saved || !saved.trim()) {
+            window.localStorage.setItem(STORAGE_KEY, INITIAL_VERSION);
+          }
+        } catch (e) {}
+
+        function clearAllCaches() {
+          if (!('caches' in window) || typeof window.caches.keys !== 'function') {
+            return Promise.resolve();
+          }
+          return window.caches.keys().then(function (keys) {
+            return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+          }).catch(function () {});
+        }
+
+        var isLocalDevHost =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          window.location.hostname === '[::1]' ||
+          window.location.hostname.indexOf('ais-dev-') === 0;
+
+        if ('serviceWorker' in navigator) {
+          if (isLocalDevHost) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              regs.forEach(function (r) { r.unregister().catch(function () {}); });
+            }).catch(function () {});
+            void clearAllCaches();
+          } else if (
+            window.location.protocol === 'http:' ||
+            window.location.protocol === 'https:'
+          ) {
+            window.addEventListener('load', function () {
+              navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+            });
+          }
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
