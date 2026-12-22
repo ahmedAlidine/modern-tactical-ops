@@ -1,0 +1,21 @@
+{
+  "appId": "com.modern.tacticalops",
+  "appName": "Modern Tactical Ops",
+  "webDir": "dist",
+  "backgroundColor": "#0a0806",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0a0806",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    }
+  }
+}
